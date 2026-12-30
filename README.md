@@ -41,6 +41,7 @@ Run the notebooks in order. Each one reads the output of the previous one.
 
 | Notebook | Purpose |
 |---|---|
+| `00_check_coverage.ipynb` | Check per-commodity coverage used to choose the five vegetables |
 | `01_data_loading.ipynb` | Download the dataset, measure coverage, build the modelling subset |
 | `02_eda.ipynb` | Exploratory data analysis |
 | `03_cleaning.ipynb` | Cleaning rules with a row-count log |
@@ -50,15 +51,18 @@ Run the notebooks in order. Each one reads the output of the previous one.
 | `07_models_extended_features.ipynb` | Experiment B: five models on 25 features |
 | `08_final_test_evaluation.ipynb` | Final fit and a single evaluation on the test period |
 | `09_interpretation.ipynb` | Feature importance, SHAP and error analysis |
+| `10_test_new_values.ipynb` | Test the saved model: reproduce results, scenarios and your own prices |
 
 ## How to run
 
 1. Open a notebook in [Google Colab](https://colab.research.google.com).
 2. Run the first cell and allow access to Google Drive. Outputs are written to `MyDrive/agromaster`.
-3. Run notebooks 01 to 09 in order. Notebook 01 downloads the dataset (about 1.4 GB) with `kagglehub`.
+3. Run notebooks 01 to 09 in order (00 is optional). Notebook 01 downloads the dataset (about 1.4 GB) with `kagglehub`.
 4. In notebooks 06 and 07, run the cells one at a time. Tuning takes roughly an hour per notebook on a free Colab session.
 
 Required packages are listed in `requirements.txt`.
+
+To try the trained model on new prices, run `10_test_new_values.ipynb`. It loads the files in `models/`. A sample input is in `data/my_prices_example.csv` (see `data/README.md`).
 
 ## Results
 
@@ -91,26 +95,27 @@ Key findings:
 - Hyperparameters were tuned on a 400,000-row sample of each training fold.
 - Results apply to five vegetables and to series with long reporting histories.
 
-The full discussion is in the final report.
+The full discussion is in the final report (`docs/AgroMaster_Final_Report.docx`).
 
 ## Repository structure
 
 ```
-agromaster-ml/
+agromaster-risk-calculation-ml/
 ├── README.md
 ├── .gitignore
 ├── requirements.txt
-├── notebooks/        # the nine pipeline notebooks
+├── notebooks/        # notebooks 00–10 (pipeline + model testing)
 ├── results/
 │   ├── config/             # subset, feature, split and best-parameter files
 │   ├── data_preparation/   # coverage table and cleaning log
 │   ├── validation/         # cross-validation results and thresholds
-│   ├── test/               # final test results
+│   ├── test/               # final test results and model tests (A, C, D)
 │   └── interpretation/     # SHAP summary
 ├── figures/          # figures produced by the notebooks
+│   └── report/       # figures used in the final report
 ├── models/           # final XGBoost model and its preprocessor
 ├── docs/             # project proposal and final report
-└── data/             # README only; data files are not stored here
+└── data/             # README and a sample price file; the dataset is not stored here
 ```
 
 ## Tools
