@@ -1,12 +1,14 @@
 # Machine Learning-Based Classification of Agricultural Market Price Decline Risk
 
-**AgroMaster** | Machine Learning Project
-Department of computer Engineering, University of Ruhuna
+**AgroMaster** | Machine Learning Project  
+Department of Computer Engineering, University of Ruhuna
 
-| Ethipola K.J.R.R.W.M.R.E.M.W.P.T.B.
-| Geeganage S.P.
-| Nawodya T.H.Y. 
-| Chamuditha K.D.T. |
+**Team members**
+
+- Ethipola K.J.R.R.W.M.R.E.M.W.P.T.B.
+- Geeganage S.P.
+- Nawodya T.H.Y.
+- Chamuditha K.D.T.
 
 ## Overview
 
@@ -55,7 +57,7 @@ Run the notebooks in order. Each one reads the output of the previous one.
 
 ## How to run
 
-1. Open a notebook in [Google Colab](https://colab.research.google.com).
+1. Open a notebook in [Google Colab](https://colab.research.google.com). Each notebook has an **Open in Colab** button at the top.
 2. Run the first cell and allow access to Google Drive. Outputs are written to `MyDrive/agromaster`.
 3. Run notebooks 01 to 09 in order (00 is optional). Notebook 01 downloads the dataset (about 1.4 GB) with `kagglehub`.
 4. In notebooks 06 and 07, run the cells one at a time. Tuning takes roughly an hour per notebook on a free Colab session.
