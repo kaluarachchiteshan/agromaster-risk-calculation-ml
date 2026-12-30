@@ -104,6 +104,7 @@ The full discussion is in the final report (`docs/AgroMaster_Final_Report.docx`)
 ```
 agromaster-risk-calculation-ml/
 ├── README.md
+├── LICENSE
 ├── .gitignore
 ├── requirements.txt
 ├── notebooks/        # notebooks 00–10 (pipeline + model testing)
@@ -123,6 +124,10 @@ agromaster-risk-calculation-ml/
 ## Tools
 
 Python, pandas, NumPy, PyArrow, scikit-learn, XGBoost, Matplotlib, Google Colab.
+
+## Licence
+
+The code, results and documents in this repository are released under the [MIT License](LICENSE).
 
 ## Data licence
 
